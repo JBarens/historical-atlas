@@ -160,6 +160,29 @@ running day-one code; only the end-to-end check exposed it.
 \textbf{CI facts:} PR gate = tests + hybrid \textbf{R@20} dev, zero tolerance. Release = correctness $\geq$0.64,
 p95 $\leq$7.0 s. Top-20 vs top-50 = \textbf{rerank candidates}, not R@k.
 
+\section{Round 3 answers}
+\textbf{Retrieval design:} speech chunks ($\sim$150 words) with a speaker/date/debate header (names and dates often only
+in the header); hybrid: median rank 74 dense / 42 BM25 / 17 fused, BM25 $\approx$40 ms; rerank: CPU cross-encoder helped
+(R@5 0.35 $\to$ 0.44) but took 13 s; Haiku R@5 0.69 on validation at 1.4 s; candidates 50 $\to$ 20: 41\% cheaper,
+$-$0.04 correctness. R@20 0.71 dev, 0.78 test. (19/19 is \emph{generation} evidence, not retrieval.)
+
+\textbf{Halve the bill:} rerank is $\sim$2/3 of 1 cent. Cross-encoder out (13 s breaks p95 $\leq$7 s). Test on
+\textbf{dev/val, never the used test set}: candidates 20 $\to$ 10 ($\approx$1/3 of the bill), rerank on header + opening only,
+prompt caching. Show finance one table: savings vs correctness lost.
+
+\textbf{n=20 too small?} Lower bound 0.68 $>$ threshold 0.64, so it meets the bar. Can't separate configs one question
+apart (top-20 vs top-50 decided on cost). Halving the interval needs $\sim$4$\times$ the questions ($\approx$80).
+
+\textbf{Customer emails:} trust boundary moves to ingestion. Emails = quoted data; no actions from them, drafted replies
+approved by a person. Personal data: retrieval filtered per customer \textbf{in code}, log retention. Citations show
+``customer email''. Attack set of poisoned emails before go-live (a planted false fact got repeated with a citation).
+
+\textbf{Why me over a senior SWE:} they write better production code; the FDE job is discovery, design and proof in the
+client's setting. Control tower: discovery, design, held-out gate, false accepts 8/18 $\to$ 2/18. Six months from
+aerospace to an evaluated RAG system with CI, deployment, security tests. Gap to grow: production depth at scale.
+
+\textbf{Every answer:} restate $\to$ number $\to$ correct component $\to$ decision or trade-off. 60--90 seconds.
+
 \section{Other lines worth having}
 \begin{itemize}
 \item \textbf{Containment over detection:} a detector false-positives on history questions and doesn't cover documents.
