@@ -3,7 +3,7 @@
 Read with PRACTICUM2_BRIEF.md at the start of every session.
 
 ## Now
-Phase 0 (diagnostic). Exercise 0.1 (Python) handed out; waiting for Jasper's attempt.
+Phase 0 (diagnostic). 0.1 Python done (class B, see below). 0.2 SQL issued (practicum2/ex02, SQLite, strictly no AI, timed); waiting. Open from 0.1: choose a (errors='replace') vs b (strict per-line decode) with reasoning; duplicate n-check in main().
 
 ## Code provenance
 - A = written by Jasper (practicum2/ and any file he authors; record path + commit here)
@@ -12,6 +12,7 @@ Phase 0 (diagnostic). Exercise 0.1 (Python) handed out; waiting for Jasper's att
 
 | Item | Path | Class | Commit | Notes |
 |---|---|---|---|---|
+| Ex 0.1 top_speakers + CLI | practicum2/ex01/speakers.py | B (AI suggested code; Jasper adjusted, fixed CLI exit code himself) | see log | ~2 h, Stack Overflow + docs + AI |
 
 ## Phase 0 findings so far (repo inspection, no code changed)
 - Serving path: backend/main.py (FastAPI: /api/ask, /api/demo, /api/cases, /api/borders, /api/moments, /api/health) -> pipeline.answer(); access.py (invite codes, in-memory rate limits, daily spend cap); observability.py (JSONL logs + spans); 93 backend tests (mocked).
@@ -21,12 +22,13 @@ Phase 0 (diagnostic). Exercise 0.1 (Python) handed out; waiting for Jasper's att
 ## Competence matrix (observed only)
 | Area | Level | Evidence |
 |---|---|---|
-| Python | NOT TESTED | |
+| Python | NEEDS GUIDANCE | 0.1: first own attempt (27 Nov) had basic errors (os.environ['PATH'] as file path, iterating a joined path string, json.load on a string, unused numpy); final version AI-assisted. Explain-back: sort key half, `with` half (missed: closes on exception), UTF-8 decode error wrong (said JSONDecodeError; is UnicodeDecodeError at iteration), Counter vs dict half (dict raises KeyError). Fixed CLI (sys.exit(2), stderr) after a level-1 hint. |
 | SQL | NOT TESTED | |
 | HTTP/APIs | NOT TESTED | |
 | Debugging | NOT TESTED | |
 | Async | NOT TESTED | |
-| Testing | NOT TESTED | |
+| Testing | NOT TESTED | (0.1 used hidden tests only; Jasper wrote none) |
 
 ## Log
 - 2026-11-23: brief saved verbatim; repo inspected (read-only); exercise 0.1 issued.
+- 2026-12-08: 0.1 reviewed: hidden tests 12/12 on the AI-assisted version; real bug found in explain-back (invalid UTF-8 crashed the run), Jasper fixed with errors='replace' (corrupt names can still slip through); CLI fixed. Adjustment: remaining diagnostics are short, timed, strictly no AI, so they measure the independent baseline. Hidden tests live in ~/.hermes/practicum2_hidden/ (scratch is pruned).

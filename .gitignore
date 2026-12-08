@@ -29,3 +29,4 @@ eval/results/full_eval_requests.jsonl
 
 # built static Space (rebuild with deploy/build_static_space.py)
 deploy/static_space/
+practicum2/ex02/hansard.db
