@@ -23,7 +23,7 @@ Phase 0 (diagnostic). 0.1 Python done (class B, see below). 0.2 SQL issued (prac
 | Area | Level | Evidence |
 |---|---|---|
 | Python | NEEDS GUIDANCE | 0.1: first own attempt (27 Nov) had basic errors (os.environ['PATH'] as file path, iterating a joined path string, json.load on a string, unused numpy); final version AI-assisted. Explain-back: sort key half, `with` half (missed: closes on exception), UTF-8 decode error wrong (said JSONDecodeError; is UnicodeDecodeError at iteration), Counter vs dict half (dict raises KeyError). Fixed CLI (sys.exit(2), stderr) after a level-1 hint. |
-| SQL | NOT TESTED | |
+| SQL | NEEDS GUIDANCE | 0.2 (no AI, ~1 h vs 20-30 min target, class A): plan needed ~6 level-1 hints (INNER vs LEFT for anti-join, = NULL vs IS NULL, row-level AND, WHERE vs HAVING, COUNT vs COUNT DISTINCT, DISTINCT keyword). First file: ; after every clause, unquoted string literals, invented columns. Converged after 3 review rounds: Q1,Q2,Q4,Q5 correct; Q3 open (missing case_name, wrong DISTINCT column). Explain-back ON vs WHERE in LEFT JOIN: mostly right. |
 | HTTP/APIs | NOT TESTED | |
 | Debugging | NOT TESTED | |
 | Async | NOT TESTED | |
@@ -32,3 +32,4 @@ Phase 0 (diagnostic). 0.1 Python done (class B, see below). 0.2 SQL issued (prac
 ## Log
 - 2026-11-23: brief saved verbatim; repo inspected (read-only); exercise 0.1 issued.
 - 2026-12-08: 0.1 reviewed: hidden tests 12/12 on the AI-assisted version; real bug found in explain-back (invalid UTF-8 crashed the run), Jasper fixed with errors='replace' (corrupt names can still slip through); CLI fixed. Adjustment: remaining diagnostics are short, timed, strictly no AI, so they measure the independent baseline. Hidden tests live in ~/.hermes/practicum2_hidden/ (scratch is pruned).
+- 2026-12-08: 0.2 SQL done without AI (~1 h); 4/5 correct after 3 review rounds, Q3 open.
