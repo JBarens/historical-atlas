@@ -3,7 +3,7 @@
 Read with PRACTICUM2_BRIEF.md at the start of every session.
 
 ## Now
-Phase 0 (diagnostic). 0.1 Python done (class B, see below). 0.2 SQL issued (practicum2/ex02, SQLite, strictly no AI, timed); waiting. Open from 0.1: choose a (errors='replace') vs b (strict per-line decode) with reasoning; duplicate n-check in main().
+Phase 0 (diagnostic). 0.1-0.3 done, 0.4 testing issued. 0.1 Python done (class B, see below). 0.2 SQL issued (practicum2/ex02, SQLite, strictly no AI, timed); waiting. Open from 0.1: choose a (errors='replace') vs b (strict per-line decode) with reasoning; duplicate n-check in main().
 
 ## Code provenance
 - A = written by Jasper (practicum2/ and any file he authors; record path + commit here)
@@ -12,6 +12,8 @@ Phase 0 (diagnostic). 0.1 Python done (class B, see below). 0.2 SQL issued (prac
 
 | Item | Path | Class | Commit | Notes |
 |---|---|---|---|---|
+| Ex 0.2 SQL queries | practicum2/ex02/queries.sql | A | | ~1 h, no AI |
+| Ex 0.3 FastAPI app | practicum2/ex03/app.py | A | | ~1.5 h net, no AI (hints from Hermes) |
 | Ex 0.1 top_speakers + CLI | practicum2/ex01/speakers.py | B (AI suggested code; Jasper adjusted, fixed CLI exit code himself) | see log | ~2 h, Stack Overflow + docs + AI |
 
 ## Phase 0 findings so far (repo inspection, no code changed)
@@ -24,8 +26,8 @@ Phase 0 (diagnostic). 0.1 Python done (class B, see below). 0.2 SQL issued (prac
 |---|---|---|
 | Python | NEEDS GUIDANCE | 0.1: first own attempt (27 Nov) had basic errors (os.environ['PATH'] as file path, iterating a joined path string, json.load on a string, unused numpy); final version AI-assisted. Explain-back: sort key half, `with` half (missed: closes on exception), UTF-8 decode error wrong (said JSONDecodeError; is UnicodeDecodeError at iteration), Counter vs dict half (dict raises KeyError). Fixed CLI (sys.exit(2), stderr) after a level-1 hint. |
 | SQL | NEEDS GUIDANCE | 0.2 (no AI, ~1 h vs 20-30 min target, class A): plan needed ~6 level-1 hints (INNER vs LEFT for anti-join, = NULL vs IS NULL, row-level AND, WHERE vs HAVING, COUNT vs COUNT DISTINCT, DISTINCT keyword). First file: ; after every clause, unquoted string literals, invented columns. Converged after 3 review rounds: Q1,Q2,Q4,Q5 correct; Q3 open (missing case_name, wrong DISTINCT column). Explain-back ON vs WHERE in LEFT JOIN: mostly right. |
-| HTTP/APIs | NOT TESTED | |
-| Debugging | NOT TESTED | |
+| HTTP/APIs | NEEDS GUIDANCE | 0.3 (no AI, ~1.5 h net, class A): ~6 review rounds. Initial: query string in route, file path as query param (path traversal), `or None` misconception, bare except, dict.update returns None, 200/404 for invalid input, 502 vs 503. Ended with full correct error contract (422/404/503/200), Query(ge,le), getenv default. Open: top as tuples not objects; normalized house unused. Explain-back on retry semantics reversed (thought 503 not retried, 422 = resubmit). |
+| Debugging | NEEDS GUIDANCE | 0.3: found 'Result not subscriptable' himself with nvim-dap (called it 'not callable'). Did not read tracebacks unprompted; relied on reviewer runs. |
 | Async | NOT TESTED | |
 | Testing | NOT TESTED | (0.1 used hidden tests only; Jasper wrote none) |
 
@@ -33,3 +35,4 @@ Phase 0 (diagnostic). 0.1 Python done (class B, see below). 0.2 SQL issued (prac
 - 2026-11-23: brief saved verbatim; repo inspected (read-only); exercise 0.1 issued.
 - 2026-12-08: 0.1 reviewed: hidden tests 12/12 on the AI-assisted version; real bug found in explain-back (invalid UTF-8 crashed the run), Jasper fixed with errors='replace' (corrupt names can still slip through); CLI fixed. Adjustment: remaining diagnostics are short, timed, strictly no AI, so they measure the independent baseline. Hidden tests live in ~/.hermes/practicum2_hidden/ (scratch is pruned).
 - 2026-12-08: 0.2 SQL done without AI (~1 h); 4/5 correct after 3 review rounds, Q3 open.
+- 2026-12-09: 0.3 HTTP done (class A); nvim-dap FastAPI config added to ~/.config/nvim/init.lua (tooling). 0.4 testing issued.
