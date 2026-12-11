@@ -3,7 +3,7 @@
 Read with PRACTICUM2_BRIEF.md at the start of every session.
 
 ## Now
-Phase 0 (diagnostic). 0.1-0.3 done, 0.4 testing issued. 0.1 Python done (class B, see below). 0.2 SQL issued (practicum2/ex02, SQLite, strictly no AI, timed); waiting. Open from 0.1: choose a (errors='replace') vs b (strict per-line decode) with reasoning; duplicate n-check in main().
+Phase 0 (diagnostic). 0.1-0.4 done, 0.5 debugging issued (then 0.6 async, then assessment). 0.1 Python done (class B, see below). 0.2 SQL issued (practicum2/ex02, SQLite, strictly no AI, timed); waiting. Open from 0.1: choose a (errors='replace') vs b (strict per-line decode) with reasoning; duplicate n-check in main().
 
 ## Code provenance
 - A = written by Jasper (practicum2/ and any file he authors; record path + commit here)
@@ -14,6 +14,7 @@ Phase 0 (diagnostic). 0.1-0.3 done, 0.4 testing issued. 0.1 Python done (class B
 |---|---|---|---|---|
 | Ex 0.2 SQL queries | practicum2/ex02/queries.sql | A | | ~1 h, no AI |
 | Ex 0.3 FastAPI app | practicum2/ex03/app.py | A | | ~1.5 h net, no AI (hints from Hermes) |
+| Ex 0.4 tests | practicum2/ex04/test_app.py | A (expected values for sample test from Hermes) | | ~4 h net |
 | Ex 0.1 top_speakers + CLI | practicum2/ex01/speakers.py | B (AI suggested code; Jasper adjusted, fixed CLI exit code himself) | see log | ~2 h, Stack Overflow + docs + AI |
 
 ## Phase 0 findings so far (repo inspection, no code changed)
@@ -29,10 +30,11 @@ Phase 0 (diagnostic). 0.1-0.3 done, 0.4 testing issued. 0.1 Python done (class B
 | HTTP/APIs | NEEDS GUIDANCE | 0.3 (no AI, ~1.5 h net, class A): ~6 review rounds. Initial: query string in route, file path as query param (path traversal), `or None` misconception, bare except, dict.update returns None, 200/404 for invalid input, 502 vs 503. Ended with full correct error contract (422/404/503/200), Query(ge,le), getenv default. Open: top as tuples not objects; normalized house unused. Explain-back on retry semantics reversed (thought 503 not retried, 422 = resubmit). |
 | Debugging | NEEDS GUIDANCE | 0.3: found 'Result not subscriptable' himself with nvim-dap (called it 'not callable'). Did not read tracebacks unprompted; relied on reviewer runs. |
 | Async | NOT TESTED | |
-| Testing | NOT TESTED | (0.1 used hidden tests only; Jasper wrote none) |
+| Testing | NEEDS GUIDANCE | 0.4 (no AI, Google/docs, ~4 h net vs 30 min target, class A except expected values for the sample-corpus test = level-4 hint): first draft had test names pytest would not collect, params sent as headers, Response treated as dict, client-set config (path traversal again), fixtures imported, asserts that cannot fail. Ended: 15 tests passing, parametrize for n boundaries (found himself), monkeypatch.setattr on module, tmp_path corpus; test caught the 0.3 contract bug (top as tuples) and he fixed the app. Explain-back: import-time config right; boundary test right; claimed sample test would catch a blank-line regression (it would not: skipped is never asserted). |
 
 ## Log
 - 2026-11-23: brief saved verbatim; repo inspected (read-only); exercise 0.1 issued.
 - 2026-12-08: 0.1 reviewed: hidden tests 12/12 on the AI-assisted version; real bug found in explain-back (invalid UTF-8 crashed the run), Jasper fixed with errors='replace' (corrupt names can still slip through); CLI fixed. Adjustment: remaining diagnostics are short, timed, strictly no AI, so they measure the independent baseline. Hidden tests live in ~/.hermes/practicum2_hidden/ (scratch is pruned).
 - 2026-12-08: 0.2 SQL done without AI (~1 h); 4/5 correct after 3 review rounds, Q3 open.
 - 2026-12-09: 0.3 HTTP done (class A); nvim-dap FastAPI config added to ~/.config/nvim/init.lua (tooling). 0.4 testing issued.
+- 2026-12-09: 0.4 testing done (15 passing, class A). 0.5 debugging issued (rate limiter, unfamiliar code).
