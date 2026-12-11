@@ -50,7 +50,8 @@ def retrieve_top_speakers(
             raise HTTPException(status_code=422, detail="House should be commons or lords.")
     try: 
         result = top_speakers(path=path, case=case, house=house, n=n)
-        return {"case": case, "house": house, "top": result.top, "skipped": result.skipped}
+        top = [{"speaker": speaker, "count": count} for speaker, count in result.top]
+        return {"case": case, "house": house, "top": top, "skipped": result.skipped}
     except FileNotFoundError:
         raise HTTPException(status_code=503, detail="File not found.")
 
