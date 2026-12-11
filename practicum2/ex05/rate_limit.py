@@ -23,8 +23,10 @@ class RateLimiter:
         now = self.clock()
         hits = self._hits[key]
         self._prune(hits, now)
-        hits.append(now)
-        return len(hits) <= self.limit
+        allowed = len(hits)+1 <= self.limit
+        if allowed:
+            hits.append(now)
+        return allowed
 
     def remaining(self, key: str) -> int:
         hits = self._hits[key]
