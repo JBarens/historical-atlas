@@ -719,3 +719,40 @@ Give me the first independent exercise.
 Do not provide its implementation.
 
 Wait for my attempt before reviewing it.
+
+
+---
+
+# AMENDMENT 1 (2026-12-11, decided by Jasper after Phase 0): HYBRID MODE (option B)
+
+Reason: Phase 0 showed all areas at NEEDS GUIDANCE, with 3-8x the target time, mostly spent on syntax recall that AI does better. The FDE value lies in specifying, verifying and answering for code, not in typing it. Strict mode was estimated at 70-90 h; hybrid at about 45 h.
+
+This amendment replaces section 3 ("I personally write the important code") and the "must personally implement" rule in section 4. Everything else in the brief stands.
+
+Per exercise:
+1. **Jasper writes** the spec and acceptance criteria (what "done" means, edge cases, failure modes).
+2. **AI writes** the implementation (Claude Code or Hermes subagent). Jasper directs it.
+3. **Jasper reviews** the code. The instructor may plant bugs, security holes or weak tests; Jasper must find them.
+4. **Jasper writes or explicitly approves** every assertion, and proves that key tests fail on broken code.
+5. **Jasper debugs** with real tools (DAP, logs, traces, EXPLAIN ANALYZE, az/docker CLIs). He does not paste errors into AI before forming a hypothesis.
+6. **Jasper explains** any line on request, without AI (explain-back stays).
+
+Still without AI:
+- A weekly ~30 min kata (Python/SQL fluency, reading speed).
+- Live coding and debugging practice in the Phase 15 interview.
+
+Assessment criteria (the competence matrix is judged on these, not on syntax recall):
+- review catches;
+- test quality (asserts that can fail, boundaries, regression tests);
+- debugging method;
+- security;
+- operational judgement;
+- explain-back.
+
+Weighting: the heaviest weight goes to Phases 7-13 (Docker, Azure, CI/CD, observability, reliability, incidents). Phase 3 is shortened. Phase 12 (performance) is merged into Phase 10.
+
+Standing rules:
+- Run the tests and read the full output before asking for review.
+- Quote the exact error line when stuck.
+- No commented-out asserts.
+- State the provenance of each file (A = Jasper, B = AI reviewed by Jasper, C = existing).

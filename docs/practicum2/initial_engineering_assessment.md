@@ -78,3 +78,6 @@ The good news is that he improved within each exercise. By 0.4-0.6 he was findin
 - **A timeout outside the semaphore** also counts the queue wait. Item 20 would time out even though its own fetch is fast: a false timeout.
 - **CancelledError is a BaseException.** `except Exception` correctly lets it through. If it were swallowed, cancelling the batch (client disconnect, shutdown, an outer timeout) would not stop the workers.
 - **asyncio is single-threaded,** and tasks only switch at `await`. `running += 1` has no await, so it cannot race. With threads it can, and some (not all) updates may be lost; fix with `threading.Lock`.
+
+## Decision (2026-12-11)
+Jasper chose hybrid mode (brief Amendment 1): about 45 h, AI implements, Jasper specifies, verifies, debugs and explains; a weekly no-AI kata replaces the daily kata; the re-test at the end of Phase 5 and Phase 14 measures review, testing and debugging, not syntax.

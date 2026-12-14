@@ -3,7 +3,7 @@
 Read with PRACTICUM2_BRIEF.md at the start of every session.
 
 ## Now
-Phase 0 (diagnostic). Phase 0 DONE: docs/practicum2/initial_engineering_assessment.md (all areas NEEDS GUIDANCE). Waiting for Jasper's decision on the plan adjustments (timebox, standing rules, daily kata, phase weighting); then Phase 1. 0.1 Python done (class B, see below). 0.2 SQL issued (practicum2/ex02, SQLite, strictly no AI, timed); waiting. Open from 0.1: choose a (errors='replace') vs b (strict per-line decode) with reasoning; duplicate n-check in main().
+Phase 0 (diagnostic). Phase 0 DONE (initial_engineering_assessment.md). MODE = HYBRID (Amendment 1 in the brief, 2026-12-11): Jasper specs, AI implements, Jasper reviews, tests, debugs and explains; ~45 h; weight on Phases 7-13. Next: Phase 1 (codebase comprehension). 0.1 Python done (class B, see below). 0.2 SQL issued (practicum2/ex02, SQLite, strictly no AI, timed); waiting. Open from 0.1: choose a (errors='replace') vs b (strict per-line decode) with reasoning; duplicate n-check in main().
 
 ## Code provenance
 - A = written by Jasper (practicum2/ and any file he authors; record path + commit here)
@@ -43,3 +43,4 @@ Phase 0 (diagnostic). Phase 0 DONE: docs/practicum2/initial_engineering_assessme
 - 2026-12-09: 0.4 testing done (15 passing, class A). 0.5 debugging issued (rate limiter, unfamiliar code).
 - 2026-12-11: 0.5 debugging done (regression test verified against original). 0.6 async issued.
 - 2026-12-11: 0.6 async done; Phase 0 assessment written.
+- 2026-12-11: Jasper chose hybrid mode B (Amendment 1); strict mode judged too slow for the value.
