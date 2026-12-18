@@ -127,4 +127,4 @@ def test_recovery_after_continuous_retries():
         allowed_list.append(limiter.allow(api))
 
     # 3. Assert that the client gets through at some point
-    assert any(allowed_list) is True
+    assert any(allowed_list)
